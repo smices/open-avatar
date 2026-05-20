@@ -4,7 +4,15 @@ import { defineConfig } from "vite";
 import dts from "vite-plugin-dts";
 
 export default defineConfig({
-  plugins: [react(), vue(), dts({ entryRoot: "src", insertTypesEntry: true })],
+  plugins: [
+    react(),
+    vue(),
+    dts({
+      entryRoot: "src",
+      insertTypesEntry: true,
+      exclude: ["src/**/*.test.*", "src/demo/**"]
+    })
+  ],
   build: {
     lib: {
       entry: {

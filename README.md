@@ -16,6 +16,14 @@ It generates head-focused SVG avatars from selectable parts, including backgroun
 
 ## Install
 
+Install from the official npm registry:
+
+```bash
+npm install open-avatar --registry=https://registry.npmjs.org/
+```
+
+If your npm registry already points to `https://registry.npmjs.org/`, the shorter command is enough:
+
 ```bash
 npm install open-avatar
 ```
@@ -28,6 +36,8 @@ npm run dev
 ```
 
 ## Core API
+
+Use the framework-neutral API when you need an SVG string, a data URL, or the exact snapshot hash to store in your own system:
 
 ```ts
 import {
@@ -50,6 +60,14 @@ console.log(avatar.hash);
 console.log(avatar.svg);
 console.log(avatar.url);
 console.log(avatar.parts);
+```
+
+Render directly with an image tag:
+
+```ts
+const avatar = generateAvatar("user-42", { shape: "circle", size: 96 });
+
+document.querySelector<HTMLImageElement>("#avatar")!.src = avatar.url;
 ```
 
 `generateAvatar()` returns:
@@ -82,6 +100,12 @@ Snapshot hashes are intentionally longer than a simple seed. They preserve the e
 
 ## React
 
+Install React in your app, then import the React entry:
+
+```bash
+npm install open-avatar react react-dom --registry=https://registry.npmjs.org/
+```
+
 ```tsx
 import { Avatar } from "open-avatar/react";
 
@@ -97,7 +121,34 @@ export function UserAvatar() {
 }
 ```
 
+For a user-generated seed flow:
+
+```tsx
+import { useMemo, useState } from "react";
+import { generateAvatar } from "open-avatar";
+import { Avatar } from "open-avatar/react";
+
+export function AvatarPicker() {
+  const [seed, setSeed] = useState("customer:10086");
+  const avatar = useMemo(() => generateAvatar(seed), [seed]);
+
+  return (
+    <>
+      <input value={seed} onChange={(event) => setSeed(event.target.value)} />
+      <Avatar hash={avatar.hash} shape="rounded-square" size={120} />
+      <code>{avatar.hash}</code>
+    </>
+  );
+}
+```
+
 ## Vue
+
+Install Vue in your app, then import the Vue entry:
+
+```bash
+npm install open-avatar vue --registry=https://registry.npmjs.org/
+```
 
 ```vue
 <script setup lang="ts">
@@ -111,6 +162,25 @@ import { Avatar } from "open-avatar/vue";
     :size="96"
     title="User avatar"
   />
+</template>
+```
+
+For a user-generated seed flow:
+
+```vue
+<script setup lang="ts">
+import { computed, ref } from "vue";
+import { generateAvatar } from "open-avatar";
+import { Avatar } from "open-avatar/vue";
+
+const seed = ref("customer:10086");
+const avatar = computed(() => generateAvatar(seed.value));
+</script>
+
+<template>
+  <input v-model="seed" />
+  <Avatar :hash="avatar.hash" shape="rounded-square" :size="120" />
+  <code>{{ avatar.hash }}</code>
 </template>
 ```
 

@@ -1,14 +1,43 @@
 {
   "name": "open-avatar",
   "version": "0.1.0",
+  "description": "Deterministic SVG avatar generator with React and Vue components.",
   "license": "MIT",
-  "private": true,
   "type": "module",
+  "author": "SMICES",
+  "homepage": "https://github.com/smices/open-avatar#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/smices/open-avatar.git"
+  },
+  "bugs": {
+    "url": "https://github.com/smices/open-avatar/issues"
+  },
+  "keywords": [
+    "avatar",
+    "svg",
+    "generator",
+    "react",
+    "vue",
+    "dicebear",
+    "openavatar"
+  ],
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "test": "vitest run",
     "test:watch": "vitest",
     "build": "tsc -p tsconfig.json --noEmit && vite build",
+    "prepublishOnly": "npm test && npm run build",
     "preview": "vite preview --host 0.0.0.0"
   },
   "exports": {
