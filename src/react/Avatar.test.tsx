@@ -2,6 +2,7 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, test, vi } from "vitest";
 import type { AvatarResult } from "../core/types";
 import { Avatar } from "./Avatar";
+import { AutoAvatar } from "./AutoAvatar";
 import { AvatarGrid } from "./AvatarGrid";
 
 afterEach(() => {
@@ -66,6 +67,29 @@ describe("React Avatar", () => {
     expect(image.getAttribute("alt")).toBe("Image Label");
     expect(image.getAttribute("title")).toBeNull();
     expect(svg).toContain("<title>SVG Label</title>");
+  });
+});
+
+describe("React AutoAvatar", () => {
+  test("renders a remote avatar URL when the supplied avatar string is a URL", () => {
+    render(<AutoAvatar userIdOrName="user-123" avatar="https://example.com/avatar.png" />);
+
+    const image = screen.getByRole("img", { name: "user-123" });
+
+    expect(image.getAttribute("src")).toBe("https://example.com/avatar.png");
+  });
+
+  test("falls back to a stable generated avatar from the user id or name", () => {
+    const { rerender } = render(<AutoAvatar userIdOrName="user-123" />);
+
+    const firstSrc = screen.getByRole("img", { name: "user-123" }).getAttribute("src");
+
+    rerender(<AutoAvatar userIdOrName="user-123" avatar="" />);
+
+    const secondSrc = screen.getByRole("img", { name: "user-123" }).getAttribute("src");
+
+    expect(firstSrc).toBe(secondSrc);
+    expect(firstSrc).toContain("data:image/svg+xml;charset=UTF-8,");
   });
 });
 

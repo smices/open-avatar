@@ -2,6 +2,7 @@ import { mount } from "@vue/test-utils";
 import { describe, expect, test, vi } from "vitest";
 import type { AvatarResult } from "../core/types";
 import { Avatar } from "./Avatar";
+import { AutoAvatar } from "./AutoAvatar";
 import { AvatarGrid } from "./AvatarGrid";
 
 function decodeSvgUrl(url: string): string {
@@ -92,6 +93,39 @@ describe("Vue Avatar", () => {
     expect(image.attributes("alt")).toBe("");
     expect(image.attributes("title")).toBeUndefined();
     expect(svg).toContain("<title>SVG Label</title>");
+  });
+});
+
+describe("Vue AutoAvatar", () => {
+  test("renders a remote avatar URL when the supplied avatar string is a URL", () => {
+    const wrapper = mount(AutoAvatar, {
+      props: {
+        userIdOrName: "user-123",
+        avatar: "https://example.com/avatar.png"
+      }
+    });
+
+    const image = wrapper.get("img");
+
+    expect(image.attributes("src")).toBe("https://example.com/avatar.png");
+    expect(image.attributes("alt")).toBe("user-123");
+  });
+
+  test("falls back to a stable generated avatar from the user id or name", async () => {
+    const wrapper = mount(AutoAvatar, {
+      props: {
+        userIdOrName: "user-123"
+      }
+    });
+
+    const firstSrc = wrapper.get("img").attributes("src");
+
+    await wrapper.setProps({ avatar: "" });
+
+    const secondSrc = wrapper.get("img").attributes("src");
+
+    expect(firstSrc).toBe(secondSrc);
+    expect(firstSrc).toContain("data:image/svg+xml;charset=UTF-8,");
   });
 });
 

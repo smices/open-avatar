@@ -41,6 +41,7 @@ Use the framework-neutral API when you need an SVG string, a data URL, or the ex
 
 ```ts
 import {
+  AutoAvatar,
   generateAvatar,
   generateAvatarSvg,
   generateAvatarUrl,
@@ -69,6 +70,22 @@ const avatar = generateAvatar("user-42", { shape: "circle", size: 96 });
 
 document.querySelector<HTMLImageElement>("#avatar")!.src = avatar.url;
 ```
+
+Use `AutoAvatar()` when your app stores either a saved OpenAvatar hash, a remote image URL, or no user avatar value:
+
+```ts
+import { AutoAvatar } from "open-avatar";
+
+const avatar = AutoAvatar("user-42", user.avatar, {
+  shape: "circle",
+  size: 96,
+  title: "User 42"
+});
+
+document.querySelector<HTMLImageElement>("#avatar")!.src = avatar.src;
+```
+
+If `user.avatar` is a URL, `avatar.src` is that URL. If it is an OpenAvatar hash, `avatar.src` is a generated OpenAvatar image. If it is empty, `"user-42"` is used as the stable OpenAvatar hash, so the same user keeps the same generated avatar until they set an avatar value.
 
 `generateAvatar()` returns:
 
@@ -121,6 +138,16 @@ export function UserAvatar() {
 }
 ```
 
+The existing `Avatar` component still renders only OpenAvatar hashes. For mixed stored values, use `AutoAvatar`:
+
+```tsx
+import { AutoAvatar } from "open-avatar/react";
+
+export function UserAvatar({ user }: { user: { id: string; avatar?: string | null } }) {
+  return <AutoAvatar userIdOrName={user.id} avatar={user.avatar} shape="circle" size={96} />;
+}
+```
+
 For a user-generated seed flow:
 
 ```tsx
@@ -162,6 +189,25 @@ import { Avatar } from "open-avatar/vue";
     :size="96"
     title="User avatar"
   />
+</template>
+```
+
+The existing `Avatar` component still renders only OpenAvatar hashes. For mixed stored values, use `AutoAvatar`:
+
+```vue
+<script setup lang="ts">
+import { AutoAvatar } from "open-avatar/vue";
+
+defineProps<{
+  user: {
+    id: string;
+    avatar?: string | null;
+  };
+}>();
+</script>
+
+<template>
+  <AutoAvatar :user-id-or-name="user.id" :avatar="user.avatar" shape="circle" :size="96" />
 </template>
 ```
 

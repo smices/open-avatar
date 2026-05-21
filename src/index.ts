@@ -19,4 +19,10 @@ export {
   getAvatarParts,
   getTotalCombinations
 } from "./core/generator";
+export {
+  AutoAvatar,
+  isAutoAvatarImageUrl,
+  resolveAutoAvatarHash
+} from "./core/autoAvatar";
+export type { AutoAvatarSource } from "./core/autoAvatar";
 export { getAvatarPartCatalog } from "./core/parts";
